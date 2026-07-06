@@ -1,0 +1,18 @@
+workflows:
+  android-release:
+    name: GigSplit — Android APK
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: 3.32.0
+    scripts:
+      - name: Get packages
+        script: |
+          cd artifacts/gigsplit
+          flutter pub get
+      - name: Build release APK
+        script: |
+          cd artifacts/gigsplit
+          flutter build apk --release --no-tree-shake-icons
+    artifacts:
+      - artifacts/gigsplit/build/app/outputs/flutter-apk/app-release.apk
